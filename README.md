@@ -3,8 +3,7 @@
 LPM is a custom package manager I built for my Linux OS project, LFF Linux. That said, it should work on any Debian-based Linux system with Python installed (tested on Ubuntu 24.04).
 
 LPM lets you install packages from my GitHub organization: [LFF-Linux-Packages](https://github.com/LFF-Linux-Packages).
-It is kind of like apt, but not enough to call it apt-like.
-I occasionally (once in a blue mooon) create and publish new packages for it, and plan to expand the ecosystem as LFF Linux evolves.
+I occasionally create and publish new packages for it, and plan to expand the ecosystem as LFF Linux evolves.
 
 ---
 
