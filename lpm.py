@@ -119,8 +119,6 @@ def setup_venv(package_dir: Path) -> tuple[str, str]:
 
     print(f"Setting up Python virtual environment at {venv_dir}...")
     try:
-        # ARCHITECTURE FIX: Enable system_site_packages=True so that heavy C-extensions
-        # or GUI modules installed via apt (like python3-pygame) map perfectly inside the sandbox.
         venv.create(venv_dir, with_pip=True, system_site_packages=True)
     except Exception as e:
         print(f"CRITICAL: Failed to generate isolated python workspace: {e}")
@@ -228,10 +226,9 @@ def install_via_pip(package_name: str) -> bool:
 
 
 def lpm_install_system_package(package_name: str) -> bool:
-    """Fallback path for packages that aren't in the LFF repository: try apt first
-    (system packages), then fall back to pip."""
+    """Fallback path for packages that aren't in the LFF repository: use apt"""
     print(f"'{package_name}' was not found in the LFF package repository.")
-    print("Falling back to system package managers (apt prioritized over pip)...")
+    print("Falling back to system package manager...")
 
     if package_exists_in_apt(package_name):
         if install_via_apt(package_name):
@@ -241,15 +238,6 @@ def lpm_install_system_package(package_name: str) -> bool:
             print(f"Package '{package_name}' installed successfully via apt.")
             return True
         print(f"apt listed '{package_name}' but installation failed. Trying pip instead...")
-    else:
-        print(f"'{package_name}' not found via apt. Trying pip instead...")
-
-    if install_via_pip(package_name):
-        installed_packages = load_installed_packages()
-        installed_packages[package_name] = {"type": "pip", "installed": True}
-        save_installed_packages(installed_packages)
-        print(f"Package '{package_name}' installed successfully via pip.")
-        return True
 
     print(f"Failed to install '{package_name}': not found via LFF, apt, or pip.")
     return False
